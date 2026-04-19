@@ -96,6 +96,11 @@ export const useSimulateurStore = create<SimulateurStore>((set, get) => ({
   fournirEntree: (v) => {
     const s = get().state;
     if (!s) return;
-    set({ state: provideInput(s, v) });
+    const newState = provideInput(s, v);
+    set({ state: newState });
+    // Reprend l'exécution automatique si elle n'est pas terminée
+    if (newState.status === "running" && !get().autoTimer) {
+      get().lancer();
+    }
   },
 }));
