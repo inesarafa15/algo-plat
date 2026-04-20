@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EXEMPLES } from "@/engine/examples";
 import { encodeCode } from "@/lib/share";
-import { ArrowRight, Sigma, Play, Eye, Lightbulb, Code2 } from "lucide-react";
+import { ArrowRight, Sigma, Play, Eye, Lightbulb, Code2, GraduationCap, BookOpen } from "lucide-react";
 
 const Index = () => {
   return (
@@ -15,9 +15,20 @@ const Index = () => {
           </div>
           <span className="text-lg font-bold">AlgoVisu</span>
         </div>
-        <Link to="/simulateur">
-          <Button variant="outline" size="sm">Ouvrir le simulateur</Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link to="/rejoindre">
+            <Button variant="outline" size="sm" className="gap-1.5">
+              <BookOpen className="h-4 w-4" />
+              Élève
+            </Button>
+          </Link>
+          <Link to="/auth">
+            <Button size="sm" className="gap-1.5">
+              <GraduationCap className="h-4 w-4" />
+              Enseignant
+            </Button>
+          </Link>
+        </div>
       </header>
 
       <main className="container mx-auto px-4 py-10">
@@ -46,7 +57,40 @@ const Index = () => {
           </div>
         </section>
 
-        <section className="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-3">
+        {/* Teacher / Student entry points */}
+        <section className="mx-auto mt-14 max-w-2xl grid gap-4 sm:grid-cols-2">
+          <Link to="/auth" className="group">
+            <Card className="p-6 h-full flex flex-col gap-3 border-primary/20 hover:border-primary/50 hover:shadow-elegant transition-smooth cursor-pointer">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-base group-hover:text-primary">Je suis enseignant</h3>
+                <p className="text-sm text-muted-foreground mt-1">Créez des séances, donnez des tâches et corrigez les travaux de vos élèves.</p>
+              </div>
+              <div className="flex items-center gap-1 text-sm font-medium text-primary mt-auto">
+                Connexion <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link to="/rejoindre" className="group">
+            <Card className="p-6 h-full flex flex-col gap-3 border-secondary/20 hover:border-secondary/50 hover:shadow-elegant transition-smooth cursor-pointer">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                <BookOpen className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-base group-hover:text-secondary">Je suis élève</h3>
+                <p className="text-sm text-muted-foreground mt-1">Entrez le code de séance donné par votre enseignant et accédez à vos tâches.</p>
+              </div>
+              <div className="flex items-center gap-1 text-sm font-medium text-secondary mt-auto">
+                Rejoindre <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Card>
+          </Link>
+        </section>
+
+        <section className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
           {[
             { icon: Code2, t: "Un langage simple", d: "Mots-clés en français : écrire, lire, si, sinon, tant que, mod…" },
             { icon: Eye, t: "Tout est visible", d: "Console, variables, trace pédagogique et ligne en cours surlignée." },
